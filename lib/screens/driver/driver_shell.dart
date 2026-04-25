@@ -13,36 +13,6 @@ class _DriverTripsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final List<Map<String, dynamic>> mockTrips = [
-      {
-        'type': 'Cardiac Arrest',
-        'location': 'Ayala Center Cebu',
-        'hospital': 'Chong Hua Hospital',
-        'date': 'Today, 09:14 AM',
-        'status': 'Completed',
-        'statusColor': AppTheme.success,
-        'icon': Icons.check_circle_rounded,
-      },
-      {
-        'type': 'Road Accident',
-        'location': 'N. Escario St., Cebu City',
-        'hospital': 'Cebu Doctors\' Hospital',
-        'date': 'Today, 07:02 AM',
-        'status': 'Completed',
-        'statusColor': AppTheme.success,
-        'icon': Icons.check_circle_rounded,
-      },
-      {
-        'type': 'Breathing Difficulty',
-        'location': 'SM City Cebu, Cebu City',
-        'hospital': 'Vicente Sotto Memorial',
-        'date': 'Yesterday, 11:45 PM',
-        'status': 'Cancelled',
-        'statusColor': AppTheme.crimson,
-        'icon': Icons.cancel_rounded,
-      },
-    ];
-
     return Scaffold(
       backgroundColor: const Color(0xFFF5F7FC),
       body: CustomScrollView(
@@ -92,21 +62,21 @@ class _DriverTripsScreen extends StatelessWidget {
               child: Row(
                 children: [
                   _TripStatCard(
-                    value: '2',
+                    value: '0',
                     label: 'Completed',
                     color: AppTheme.success,
                     icon: Icons.check_circle_rounded,
                   ),
                   const SizedBox(width: 10),
                   _TripStatCard(
-                    value: '1',
+                    value: '0',
                     label: 'Cancelled',
                     color: AppTheme.crimson,
                     icon: Icons.cancel_rounded,
                   ),
                   const SizedBox(width: 10),
                   _TripStatCard(
-                    value: '3',
+                    value: '0',
                     label: 'Total',
                     color: AppTheme.blue,
                     icon: Icons.list_alt_rounded,
@@ -116,107 +86,30 @@ class _DriverTripsScreen extends StatelessWidget {
             ),
           ),
 
-          // Section label
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 26, 20, 12),
-              child: Row(
-                children: [
-                  Container(
-                    width: 4, height: 16,
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [AppTheme.crimson, AppTheme.crimsonDark],
-                        begin: Alignment.topCenter, end: Alignment.bottomCenter,
-                      ),
-                      borderRadius: BorderRadius.circular(2),
-                    ),
+          // Empty state
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  width: 72, height: 72,
+                  decoration: BoxDecoration(
+                    color: AppTheme.surfaceLight,
+                    borderRadius: BorderRadius.circular(22),
+                    border: Border.all(color: AppTheme.border),
                   ),
-                  const SizedBox(width: 10),
-                  Text("TODAY'S TRIPS",
-                      style: GoogleFonts.outfit(fontSize: 11, fontWeight: FontWeight.w700, color: AppTheme.textLight, letterSpacing: 1.3)),
-                ],
-              ),
-            ),
-          ),
-
-          // Trip list
-          SliverPadding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 40),
-            sliver: SliverList(
-              delegate: SliverChildBuilderDelegate(
-                (context, i) {
-                  final trip = mockTrips[i];
-                  final color = trip['statusColor'] as Color;
-                  return Container(
-                    margin: const EdgeInsets.only(bottom: 12),
-                    padding: const EdgeInsets.all(18),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(22),
-                      border: Border.all(color: color.withOpacity(0.12)),
-                      boxShadow: [
-                        BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 16, offset: const Offset(0, 5)),
-                      ],
-                    ),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          width: 52, height: 52,
-                          decoration: BoxDecoration(
-                            color: color.withOpacity(0.09),
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: color.withOpacity(0.2)),
-                          ),
-                          child: Icon(trip['icon'] as IconData, color: color, size: 24),
-                        ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Expanded(
-                                    child: Text(trip['type'],
-                                        style: GoogleFonts.outfit(fontSize: 15, fontWeight: FontWeight.w800, color: AppTheme.textDark)),
-                                  ),
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-                                    decoration: BoxDecoration(
-                                      color: color.withOpacity(0.09),
-                                      borderRadius: BorderRadius.circular(10),
-                                      border: Border.all(color: color.withOpacity(0.22)),
-                                    ),
-                                    child: Text(trip['status'],
-                                        style: GoogleFonts.outfit(fontSize: 10, fontWeight: FontWeight.w700, color: color)),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 6),
-                              _TripDetailRow(icon: Icons.location_on_rounded, text: trip['location'], color: AppTheme.blue),
-                              const SizedBox(height: 3),
-                              _TripDetailRow(icon: Icons.local_hospital_rounded, text: trip['hospital'], color: AppTheme.textLight),
-                              const SizedBox(height: 8),
-                              Row(
-                                children: [
-                                  const Icon(Icons.schedule_rounded, size: 12, color: AppTheme.textLight),
-                                  const SizedBox(width: 4),
-                                  Text(trip['date'],
-                                      style: GoogleFonts.outfit(fontSize: 11.5, color: AppTheme.textLight, fontWeight: FontWeight.w500)),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                },
-                childCount: mockTrips.length,
-              ),
+                  child: const Icon(Icons.history_rounded, color: AppTheme.textLight, size: 34),
+                ),
+                const SizedBox(height: 18),
+                Text('No trips yet',
+                    style: GoogleFonts.outfit(fontSize: 17, fontWeight: FontWeight.w700, color: AppTheme.textDark)),
+                const SizedBox(height: 6),
+                Text('Your completed and cancelled trips\nwill appear here.',
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.outfit(fontSize: 13, color: AppTheme.textLight, height: 1.5)),
+                const SizedBox(height: 80),
+              ],
             ),
           ),
         ],

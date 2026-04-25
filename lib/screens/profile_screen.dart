@@ -325,31 +325,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                   ),
 
-                  const SizedBox(height: 14),
-
-                  // ── Sign Out ──
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(vertical: 17),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(22),
-                      border: Border.all(color: AppTheme.border),
-                      boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.03), blurRadius: 10)],
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const Icon(Icons.logout_rounded, color: AppTheme.textMid, size: 18),
-                        const SizedBox(width: 10),
-                        Text('Sign Out',
-                            style: GoogleFonts.outfit(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
-                                color: AppTheme.textMid)),
-                      ],
-                    ),
-                  ),
+                  // FIX 4: Sign Out button removed
 
                   const SizedBox(height: 48),
                 ],
@@ -580,7 +556,7 @@ class _HospitalDropdownCard extends StatelessWidget {
 }
 
 // ─────────────────────────────────────────────
-//  PROFILE FIELD
+//  PROFILE FIELD — FIX 3: Larger input fields
 // ─────────────────────────────────────────────
 class _ProfileField extends StatelessWidget {
   final String label, hint;
@@ -603,45 +579,48 @@ class _ProfileField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.fromLTRB(18, 16, 18, isLast ? 16 : 8),
+      // Increased vertical padding from 16/8 → 20/10 for bigger rows
+      padding: EdgeInsets.fromLTRB(18, 20, 18, isLast ? 20 : 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
               Container(
-                width: 36, height: 36,
+                // Larger icon container
+                width: 42, height: 42,
                 decoration: BoxDecoration(
                   color: AppTheme.surfaceLight,
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: AppTheme.border),
                 ),
-                child: Icon(icon, color: AppTheme.textLight, size: 16),
+                child: Icon(icon, color: AppTheme.textLight, size: 19),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(label,
                         style: GoogleFonts.outfit(
-                            fontSize: 10.5,
+                            fontSize: 11.5,
                             fontWeight: FontWeight.w600,
                             color: AppTheme.textLight,
                             letterSpacing: 0.3)),
-                    const SizedBox(height: 5),
+                    const SizedBox(height: 6),
                     TextField(
                       controller: controller,
                       keyboardType: keyboard,
                       onChanged: onChanged,
+                      // Larger font size for input text
                       style: GoogleFonts.outfit(
-                          fontSize: 15,
+                          fontSize: 16,
                           color: AppTheme.textDark,
                           fontWeight: FontWeight.w600),
                       decoration: InputDecoration(
                         hintText: hint,
                         hintStyle: GoogleFonts.outfit(
-                            fontSize: 14,
+                            fontSize: 16,
                             color: AppTheme.textLight,
                             fontWeight: FontWeight.w400),
                         border: InputBorder.none,
@@ -654,7 +633,7 @@ class _ProfileField extends StatelessWidget {
               ),
             ],
           ),
-          if (!isLast) const SizedBox(height: 8),
+          if (!isLast) const SizedBox(height: 10),
         ],
       ),
     );

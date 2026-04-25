@@ -27,7 +27,7 @@ class InputField extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: enabled ? AppTheme.surfaceLight : Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(8),
         border: Border.all(color: AppTheme.border),
       ),
       child: TextField(
@@ -50,7 +50,7 @@ class InputField extends StatelessWidget {
           ),
           prefixIcon: Icon(icon, color: AppTheme.textLight, size: 20),
           border: InputBorder.none,
-          contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+          contentPadding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
         ),
       ),
     );

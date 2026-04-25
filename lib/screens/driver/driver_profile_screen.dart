@@ -230,13 +230,13 @@ class _DriverProfileScreenState extends State<DriverProfileScreen> {
                   Row(
                     children: const [
                       _MiniStat(label: 'Trips\nCompleted', color: AppTheme.success,
-                          icon: Icons.check_circle_outline_rounded, value: 'N/A'),
+                          icon: Icons.check_circle_outline_rounded, value: '0'),
                       SizedBox(width: 11),
                       _MiniStat(label: 'Pending\nRequests', color: AppTheme.warning,
-                          icon: Icons.notifications_active_rounded, value: 'N/A'),
+                          icon: Icons.notifications_active_rounded, value: '0'),
                       SizedBox(width: 11),
                       _MiniStat(label: 'Avg\nResponse', color: AppTheme.crimson,
-                          icon: Icons.timer_outlined, value: 'N/A'),
+                          icon: Icons.timer_outlined, value: '0'),
                     ],
                   ),
 

@@ -335,7 +335,7 @@ class _BookingScreenState extends State<BookingScreen>
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(8),
         border: Border.all(color: AppTheme.border),
         boxShadow: [
           BoxShadow(
@@ -510,7 +510,7 @@ class _BookingScreenState extends State<BookingScreen>
         Container(
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(8),
             border: Border.all(
                 color: _locationError != null
                     ? AppTheme.crimson.withOpacity(0.5)
@@ -550,7 +550,7 @@ class _BookingScreenState extends State<BookingScreen>
               color: _useGps
                   ? AppTheme.blue.withOpacity(0.05)
                   : Colors.white,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(8),
               border: Border.all(
                   color: _useGps
                       ? AppTheme.blue.withOpacity(0.35)
@@ -713,7 +713,7 @@ class _FieldRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.fromLTRB(16, 14, 16, isLast ? 14 : 6),
+      padding: EdgeInsets.fromLTRB(16, 18, 16, isLast ? 18 : 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

@@ -756,11 +756,12 @@ class _StatsBar extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          _StatItem(value: 'N/A', label: 'Avg. Response', icon: Icons.timer_outlined, color: AppTheme.warning),
+          // FIX 1: Replace N/A with 0
+          _StatItem(value: '0', label: 'Avg. Response', icon: Icons.timer_outlined, color: AppTheme.warning),
           _StatDivider(),
-          _StatItem(value: 'N/A', label: 'Availability', icon: Icons.airport_shuttle_rounded, color: AppTheme.crimson),
+          _StatItem(value: '0', label: 'Availability', icon: Icons.airport_shuttle_rounded, color: AppTheme.crimson),
           _StatDivider(),
-          _StatItem(value: 'N/A', label: 'Lives Saved', icon: Icons.favorite_rounded, color: AppTheme.success),
+          _StatItem(value: '0', label: 'Lives Saved', icon: Icons.favorite_rounded, color: AppTheme.success),
         ],
       ),
     );
@@ -876,6 +877,7 @@ class _ServicesSection extends StatelessWidget {
                 bg: Color(0xFFFFF0F0),
                 tag: 'Priority',
               ),
+              // FIX 2: Patient Transport label fixed
               _ServiceCard(
                 icon: Icons.airport_shuttle_rounded,
                 label: 'Patient\nTransport',
@@ -946,15 +948,20 @@ class _ServiceCard extends StatelessWidget {
                 ),
                 child: Icon(icon, color: color, size: 23),
               ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-                decoration: BoxDecoration(
-                  color: color.withOpacity(0.09),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: color.withOpacity(0.18)),
+              Flexible(
+                child: Container(
+                  margin: const EdgeInsets.only(left: 6),
+                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
+                  decoration: BoxDecoration(
+                    color: color.withOpacity(0.09),
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: color.withOpacity(0.18)),
+                  ),
+                  child: Text(tag,
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 1,
+                      style: GoogleFonts.outfit(fontSize: 9, fontWeight: FontWeight.w700, color: color, letterSpacing: 0.3)),
                 ),
-                child: Text(tag,
-                    style: GoogleFonts.outfit(fontSize: 9, fontWeight: FontWeight.w700, color: color, letterSpacing: 0.3)),
               ),
             ],
           ),

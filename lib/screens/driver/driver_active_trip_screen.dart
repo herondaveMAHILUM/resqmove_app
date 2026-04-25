@@ -170,11 +170,11 @@ class _DriverActiveTripScreenState extends State<DriverActiveTripScreen> {
               ),
               child: Row(
                 children: [
-                  _ETAItem(icon: Icons.timer_outlined, label: 'ETA', value: 'N/A', color: AppTheme.warning),
+                  _ETAItem(icon: Icons.timer_outlined, label: 'ETA', value: '0', color: AppTheme.warning),
                   _VertDivider(),
-                  _ETAItem(icon: Icons.near_me_rounded, label: 'Distance', value: 'N/A', color: AppTheme.blue),
+                  _ETAItem(icon: Icons.near_me_rounded, label: 'Distance', value: '0', color: AppTheme.blue),
                   _VertDivider(),
-                  _ETAItem(icon: Icons.speed_rounded, label: 'Speed', value: 'N/A', color: AppTheme.success),
+                  _ETAItem(icon: Icons.speed_rounded, label: 'Speed', value: '0', color: AppTheme.success),
                 ],
               ),
             ),

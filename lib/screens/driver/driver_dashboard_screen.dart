@@ -15,7 +15,7 @@ class DriverDashboardScreen extends StatefulWidget {
 
 class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
   bool _isAvailable = true;
-  bool _hasIncomingRequest = true;
+  bool _hasIncomingRequest = false;
   final MapController _mapController = MapController();
   static const LatLng _driverPos = LatLng(10.3220, 123.8920);
 
@@ -31,11 +31,7 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
       context,
       MaterialPageRoute(
         builder: (_) => DriverNavigationScreen(
-          request: const {
-            'emergencyType': 'Cardiac Arrest',
-            'location': 'Ayala Center Cebu, Cebu City',
-            'contact': '+63 912 345 6789',
-          },
+          request: const {},
         ),
       ),
     );
@@ -199,17 +195,17 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
           Row(
             children: const [
               _StatCard(
-                value: 'N/A', label: 'Pending', sublabel: 'Requests',
+                value: '0', label: 'Pending', sublabel: 'Requests',
                 color: AppTheme.warning, icon: Icons.notifications_active_rounded,
               ),
               SizedBox(width: 10),
               _StatCard(
-                value: 'N/A', label: 'Trips', sublabel: 'Today',
+                value: '0', label: 'Trips', sublabel: 'Today',
                 color: AppTheme.blue, icon: Icons.airport_shuttle_rounded,
               ),
               SizedBox(width: 10),
               _StatCard(
-                value: 'N/A', label: 'Avg', sublabel: 'Response',
+                value: '0', label: 'Avg', sublabel: 'Response',
                 color: AppTheme.success, icon: Icons.timer_outlined,
               ),
             ],

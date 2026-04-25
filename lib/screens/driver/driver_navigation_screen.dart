@@ -131,7 +131,7 @@ class _DriverNavigationScreenState extends State<DriverNavigationScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text('ETA to Patient', style: GoogleFonts.outfit(fontSize: 9.5, color: AppTheme.textLight)),
-                                  Text('~6 min', style: GoogleFonts.outfit(fontSize: 17, fontWeight: FontWeight.w900, color: AppTheme.warning)),
+                                  Text('--', style: GoogleFonts.outfit(fontSize: 17, fontWeight: FontWeight.w900, color: AppTheme.warning)),
                                 ],
                               ),
                             ],
@@ -155,7 +155,7 @@ class _DriverNavigationScreenState extends State<DriverNavigationScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text('Distance', style: GoogleFonts.outfit(fontSize: 9.5, color: AppTheme.textLight)),
-                                  Text('0.8 km', style: GoogleFonts.outfit(fontSize: 17, fontWeight: FontWeight.w900, color: AppTheme.blue)),
+                                  Text('--', style: GoogleFonts.outfit(fontSize: 17, fontWeight: FontWeight.w900, color: AppTheme.blue)),
                                 ],
                               ),
                             ],

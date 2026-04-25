@@ -19,7 +19,7 @@ class ServicesScreen extends StatelessWidget {
     },
     {
       'icon': Icons.airport_shuttle_rounded,
-      'title': 'Non-Emergency Transport',
+      'title': 'Patient Transport',
       'desc': 'Scheduled medical transport for patients who need care during transit.',
       'eta': 'Scheduled',
       'color': AppTheme.blue,
@@ -191,21 +191,34 @@ class _ServiceTile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  // OVERFLOW FIX: title shrinks, tag never wraps
                   Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Expanded(
-                        child: Text(service['title'],
-                            style: GoogleFonts.outfit(fontSize: 15, fontWeight: FontWeight.w700, color: AppTheme.textDark)),
+                      Flexible(
+                        child: Text(
+                          service['title'],
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 1,
+                          style: GoogleFonts.outfit(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w700,
+                              color: AppTheme.textDark),
+                        ),
                       ),
+                      const SizedBox(width: 8),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
                         decoration: BoxDecoration(
                           color: color.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(8),
                           border: Border.all(color: color.withOpacity(0.2)),
                         ),
-                        child: Text(service['tag'],
-                            style: GoogleFonts.outfit(fontSize: 9.5, fontWeight: FontWeight.w700, color: color)),
+                        child: Text(
+                          service['tag'],
+                          style: GoogleFonts.outfit(
+                              fontSize: 9.5, fontWeight: FontWeight.w700, color: color),
+                        ),
                       ),
                     ],
                   ),
@@ -278,7 +291,6 @@ class EmergencyDetailScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // Hero icon
               Container(
                 width: 130, height: 130,
                 decoration: BoxDecoration(
@@ -455,7 +467,7 @@ class _NonEmergencyBookingScreenState extends State<NonEmergencyBookingScreen> {
         backgroundColor: Colors.white,
         elevation: 0,
         leading: _BackBtn(),
-        title: Text('Non-Emergency Transport',
+        title: Text('Patient Transport',
             style: GoogleFonts.outfit(fontWeight: FontWeight.w700, color: AppTheme.textDark, fontSize: 18)),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
@@ -604,7 +616,7 @@ class _BackBtn extends StatelessWidget {
         margin: const EdgeInsets.all(9),
         decoration: BoxDecoration(
           color: AppTheme.surfaceLight,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(8),
           border: Border.all(color: AppTheme.border),
         ),
         child: const Icon(Icons.arrow_back_ios_new_rounded, color: AppTheme.textDark, size: 17),
@@ -627,7 +639,7 @@ class _InfoBadge extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         color: color.withOpacity(0.06),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(8),
         border: Border.all(color: color.withOpacity(0.2)),
       ),
       child: Row(
@@ -658,7 +670,7 @@ class _SectionHeader extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: color.withOpacity(0.05),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(8),
         border: Border.all(color: color.withOpacity(0.18)),
         boxShadow: [BoxShadow(color: color.withOpacity(0.05), blurRadius: 12, offset: const Offset(0, 4))],
       ),
@@ -668,7 +680,7 @@ class _SectionHeader extends StatelessWidget {
             width: 52, height: 52,
             decoration: BoxDecoration(
               color: color.withOpacity(0.12),
-              borderRadius: BorderRadius.circular(15),
+              borderRadius: BorderRadius.circular(8),
               border: Border.all(color: color.withOpacity(0.2)),
             ),
             child: Icon(icon, color: color, size: 26),
@@ -690,6 +702,7 @@ class _SectionHeader extends StatelessWidget {
   }
 }
 
+// Rectangular form card
 class _StyledFormCard extends StatelessWidget {
   final List<Widget> children;
   const _StyledFormCard({required this.children});
@@ -699,7 +712,7 @@ class _StyledFormCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(8),
         border: Border.all(color: AppTheme.border),
         boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 16, offset: const Offset(0, 6))],
       ),
@@ -708,6 +721,7 @@ class _StyledFormCard extends StatelessWidget {
   }
 }
 
+// Rectangular input fields
 class _FormField extends StatelessWidget {
   final String label;
   final String hint;
@@ -730,32 +744,43 @@ class _FormField extends StatelessWidget {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+          padding: const EdgeInsets.fromLTRB(16, 22, 16, 22),
           child: Row(
             children: [
               Container(
-                width: 36, height: 36,
+                width: 44, height: 44,
                 decoration: BoxDecoration(
                   color: AppTheme.surfaceLight,
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(color: AppTheme.border),
                 ),
-                child: Icon(icon, color: AppTheme.textLight, size: 17),
+                child: Icon(icon, color: AppTheme.textLight, size: 20),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(label,
-                        style: GoogleFonts.outfit(fontSize: 10.5, fontWeight: FontWeight.w600, color: AppTheme.textLight, letterSpacing: 0.2)),
-                    const SizedBox(height: 4),
+                        style: GoogleFonts.outfit(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w600,
+                            color: AppTheme.textLight,
+                            letterSpacing: 0.2)),
+                    const SizedBox(height: 6),
                     TextField(
                       controller: controller,
                       keyboardType: keyboard,
-                      style: GoogleFonts.outfit(fontSize: 14, color: AppTheme.textDark, fontWeight: FontWeight.w500),
+                      style: GoogleFonts.outfit(
+                          fontSize: 16,
+                          color: AppTheme.textDark,
+                          fontWeight: FontWeight.w500),
                       decoration: InputDecoration(
                         hintText: hint,
-                        hintStyle: GoogleFonts.outfit(fontSize: 14, color: AppTheme.textLight, fontWeight: FontWeight.w400),
+                        hintStyle: GoogleFonts.outfit(
+                            fontSize: 16,
+                            color: AppTheme.textLight,
+                            fontWeight: FontWeight.w400),
                         border: InputBorder.none,
                         isDense: true,
                         contentPadding: EdgeInsets.zero,
@@ -774,6 +799,7 @@ class _FormField extends StatelessWidget {
   }
 }
 
+// Rectangular date/time field
 class _DateTimeField extends StatelessWidget {
   final String label;
   final DateTime? selectedDateTime;
@@ -796,10 +822,10 @@ class _DateTimeField extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(8),
           border: Border.all(color: hasValue ? AppTheme.blue.withOpacity(0.3) : AppTheme.border),
           boxShadow: [
             BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 10, offset: const Offset(0, 3)),
@@ -808,12 +834,12 @@ class _DateTimeField extends StatelessWidget {
         child: Row(
           children: [
             Container(
-              width: 38, height: 38,
+              width: 44, height: 44,
               decoration: BoxDecoration(
                 color: AppTheme.blue.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(11),
+                borderRadius: BorderRadius.circular(8),
               ),
-              child: const Icon(Icons.calendar_today_outlined, color: AppTheme.blue, size: 18),
+              child: const Icon(Icons.calendar_today_outlined, color: AppTheme.blue, size: 20),
             ),
             const SizedBox(width: 14),
             Expanded(
@@ -821,11 +847,11 @@ class _DateTimeField extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(label,
-                      style: GoogleFonts.outfit(fontSize: 10.5, fontWeight: FontWeight.w600, color: AppTheme.textLight)),
-                  const SizedBox(height: 3),
+                      style: GoogleFonts.outfit(fontSize: 11.5, fontWeight: FontWeight.w600, color: AppTheme.textLight)),
+                  const SizedBox(height: 4),
                   Text(_displayText,
                       style: GoogleFonts.outfit(
-                          fontSize: 14,
+                          fontSize: 16,
                           fontWeight: FontWeight.w500,
                           color: hasValue ? AppTheme.textDark : AppTheme.textLight)),
                 ],
@@ -869,7 +895,7 @@ class _PrimaryButton extends StatelessWidget {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(8),
           boxShadow: [
             BoxShadow(color: color.withOpacity(0.45), blurRadius: 24, offset: const Offset(0, 10)),
             BoxShadow(color: color.withOpacity(0.2), blurRadius: 8, offset: const Offset(0, 4)),
@@ -898,7 +924,7 @@ class _SuccessDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(
@@ -931,7 +957,7 @@ class _SuccessDialog extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 15),
                 decoration: BoxDecoration(
                   color: AppTheme.success,
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(8),
                   boxShadow: [BoxShadow(color: AppTheme.success.withOpacity(0.3), blurRadius: 12, offset: const Offset(0, 5))],
                 ),
                 child: Text('Done',
