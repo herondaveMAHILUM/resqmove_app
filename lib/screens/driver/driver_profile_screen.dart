@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_theme.dart';
+import '../../services/auth_service.dart';
 
 class DriverProfileScreen extends StatefulWidget {
   const DriverProfileScreen({super.key});
@@ -19,6 +20,24 @@ class _DriverProfileScreenState extends State<DriverProfileScreen> {
   final _unitTypeCtrl = TextEditingController();
 
   @override
+  void initState() {
+    super.initState();
+    _loadFromSession();
+  }
+
+  /// Pre-fill fields with data from the logged-in driver session
+  void _loadFromSession() {
+    final driver = AuthService.instance.currentDriver;
+    if (driver == null) return;
+    _fullNameCtrl.text = driver.fullName;
+    _driverIdCtrl.text = driver.driverId;
+    _contactCtrl.text = driver.contactNumber;
+    _unitIdCtrl.text = driver.unitId ?? '';
+    _hospitalCtrl.text = driver.hospitalName ?? '';
+    _unitTypeCtrl.text = driver.unitType ?? '';
+  }
+
+  @override
   void dispose() {
     _fullNameCtrl.dispose(); _driverIdCtrl.dispose(); _contactCtrl.dispose();
     _unitIdCtrl.dispose(); _hospitalCtrl.dispose(); _unitTypeCtrl.dispose();
@@ -26,6 +45,7 @@ class _DriverProfileScreenState extends State<DriverProfileScreen> {
   }
 
   void _saveProfile() {
+    // TODO (DB): Call ProfileService.instance.updateDriverProfile(...)
     setState(() => _isEditing = false);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -85,7 +105,11 @@ class _DriverProfileScreenState extends State<DriverProfileScreen> {
                   const SizedBox(width: 12),
                   Expanded(
                     child: GestureDetector(
-                      onTap: () => Navigator.popUntil(context, (route) => route.isFirst),
+                      onTap: () async {
+                        await AuthService.instance.logout();
+                        if (!context.mounted) return;
+                        Navigator.popUntil(context, (route) => route.isFirst);
+                      },
                       child: Container(
                         padding: const EdgeInsets.symmetric(vertical: 16),
                         decoration: BoxDecoration(
@@ -133,7 +157,6 @@ class _DriverProfileScreenState extends State<DriverProfileScreen> {
                 decoration: const BoxDecoration(color: AppTheme.textDark),
                 child: Stack(
                   children: [
-                    // Blobs
                     Positioned(right: -60, top: -60,
                       child: Container(width: 260, height: 260,
                         decoration: BoxDecoration(
@@ -236,7 +259,7 @@ class _DriverProfileScreenState extends State<DriverProfileScreen> {
                           icon: Icons.notifications_active_rounded, value: '0'),
                       SizedBox(width: 11),
                       _MiniStat(label: 'Avg\nResponse', color: AppTheme.crimson,
-                          icon: Icons.timer_outlined, value: '0'),
+                          icon: Icons.timer_outlined, value: '--'),
                     ],
                   ),
 
@@ -280,7 +303,7 @@ class _DriverProfileScreenState extends State<DriverProfileScreen> {
 
                   const SizedBox(height: 32),
 
-                  // Edit / Save
+                  // Edit / Save button
                   if (!_isEditing)
                     GestureDetector(
                       onTap: () => setState(() => _isEditing = true),
@@ -371,6 +394,10 @@ class _DriverProfileScreenState extends State<DriverProfileScreen> {
   }
 }
 
+// ═══════════════════════════════════════════
+//  LOCAL WIDGETS
+// ═══════════════════════════════════════════
+
 class _DotGridPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
@@ -384,79 +411,59 @@ class _DotGridPainter extends CustomPainter {
       }
     }
   }
-
-  @override
-  bool shouldRepaint(_DotGridPainter old) => false;
+  @override bool shouldRepaint(_DotGridPainter old) => false;
 }
 
 class _HeaderChip extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final Color color;
+  final IconData icon; final String label; final Color color;
   const _HeaderChip({required this.icon, required this.label, required this.color});
-
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.18),
-        borderRadius: BorderRadius.circular(22),
+        color: color.withOpacity(0.18), borderRadius: BorderRadius.circular(22),
         border: Border.all(color: color.withOpacity(0.38)),
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, color: color, size: 12),
-          const SizedBox(width: 5),
-          Text(label, style: GoogleFonts.outfit(fontSize: 11, fontWeight: FontWeight.w700, color: color)),
-        ],
-      ),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        Icon(icon, color: color, size: 12), const SizedBox(width: 5),
+        Text(label, style: GoogleFonts.outfit(fontSize: 11, fontWeight: FontWeight.w700, color: color)),
+      ]),
     );
   }
 }
 
 class _SectionLabel extends StatelessWidget {
-  final String label;
-  final IconData icon;
-  final Color color;
+  final String label; final IconData icon; final Color color;
   const _SectionLabel({required this.label, required this.icon, required this.color});
-
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Container(
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            color: color.withOpacity(0.09),
-            borderRadius: BorderRadius.circular(13),
-            border: Border.all(color: color.withOpacity(0.18)),
-          ),
-          child: Icon(icon, color: color, size: 15),
+    return Row(children: [
+      Container(
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          color: color.withOpacity(0.09), borderRadius: BorderRadius.circular(13),
+          border: Border.all(color: color.withOpacity(0.18)),
         ),
-        const SizedBox(width: 12),
-        Text(label, style: GoogleFonts.outfit(fontSize: 16, fontWeight: FontWeight.w800, color: AppTheme.textDark)),
-      ],
-    );
+        child: Icon(icon, color: color, size: 15),
+      ),
+      const SizedBox(width: 12),
+      Text(label, style: GoogleFonts.outfit(fontSize: 16, fontWeight: FontWeight.w800, color: AppTheme.textDark)),
+    ]);
   }
 }
 
 class _InfoCard extends StatelessWidget {
-  final List<Widget> children;
-  final Color? accentColor;
+  final List<Widget> children; final Color? accentColor;
   const _InfoCard({required this.children, this.accentColor});
-
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
+        color: Colors.white, borderRadius: BorderRadius.circular(24),
         border: Border.all(color: accentColor?.withOpacity(0.16) ?? AppTheme.border),
         boxShadow: [
           BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 20, offset: const Offset(0, 8)),
-          BoxShadow(color: Colors.black.withOpacity(0.02), blurRadius: 6),
         ],
       ),
       child: Column(children: children),
@@ -465,119 +472,91 @@ class _InfoCard extends StatelessWidget {
 }
 
 class _ProfileField extends StatelessWidget {
-  final IconData icon;
-  final String label, hint;
+  final IconData icon; final String label, hint;
   final TextEditingController controller;
-  final TextInputType keyboard;
-  final bool isEditable;
+  final TextInputType keyboard; final bool isEditable;
   final ValueChanged<String>? onChanged;
-
   const _ProfileField({
     required this.icon, required this.label, required this.hint,
     required this.controller, required this.isEditable,
     this.keyboard = TextInputType.text, this.onChanged,
   });
-
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 15),
-      child: Row(
-        children: [
+      child: Row(children: [
+        Container(
+          width: 40, height: 40,
+          decoration: BoxDecoration(
+            color: AppTheme.surfaceLight, borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: AppTheme.border),
+          ),
+          child: Icon(icon, color: AppTheme.textLight, size: 17),
+        ),
+        const SizedBox(width: 15),
+        Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(label, style: GoogleFonts.outfit(fontSize: 10.5, color: AppTheme.textLight,
+              fontWeight: FontWeight.w600, letterSpacing: 0.3)),
+          const SizedBox(height: 5),
+          TextField(
+            controller: controller, keyboardType: keyboard,
+            readOnly: !isEditable, onChanged: isEditable ? onChanged : null,
+            style: GoogleFonts.outfit(fontSize: 15, color: AppTheme.textDark, fontWeight: FontWeight.w600),
+            decoration: InputDecoration(
+              hintText: hint,
+              hintStyle: GoogleFonts.outfit(fontSize: 14, color: AppTheme.textLight, fontWeight: FontWeight.w400),
+              border: InputBorder.none, isDense: true, contentPadding: EdgeInsets.zero,
+            ),
+          ),
+        ])),
+        if (isEditable)
           Container(
-            width: 40, height: 40,
+            padding: const EdgeInsets.all(5),
             decoration: BoxDecoration(
-              color: AppTheme.surfaceLight,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: AppTheme.border),
+              color: AppTheme.blue.withOpacity(0.08), borderRadius: BorderRadius.circular(8),
             ),
-            child: Icon(icon, color: AppTheme.textLight, size: 17),
+            child: const Icon(Icons.edit_outlined, color: AppTheme.blue, size: 14),
           ),
-          const SizedBox(width: 15),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(label, style: GoogleFonts.outfit(
-                    fontSize: 10.5, color: AppTheme.textLight, fontWeight: FontWeight.w600, letterSpacing: 0.3)),
-                const SizedBox(height: 5),
-                TextField(
-                  controller: controller,
-                  keyboardType: keyboard,
-                  readOnly: !isEditable,
-                  onChanged: isEditable ? onChanged : null,
-                  style: GoogleFonts.outfit(fontSize: 15, color: AppTheme.textDark, fontWeight: FontWeight.w600),
-                  decoration: InputDecoration(
-                    hintText: hint,
-                    hintStyle: GoogleFonts.outfit(fontSize: 14, color: AppTheme.textLight, fontWeight: FontWeight.w400),
-                    border: InputBorder.none,
-                    isDense: true,
-                    contentPadding: EdgeInsets.zero,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          if (isEditable)
-            Container(
-              padding: const EdgeInsets.all(5),
-              decoration: BoxDecoration(
-                color: AppTheme.blue.withOpacity(0.08),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: const Icon(Icons.edit_outlined, color: AppTheme.blue, size: 14),
-            ),
-        ],
-      ),
+      ]),
     );
   }
 }
 
 class _Divider extends StatelessWidget {
   @override
-  Widget build(BuildContext context) {
-    return Container(height: 1, color: AppTheme.border, margin: const EdgeInsets.symmetric(horizontal: 18));
-  }
+  Widget build(BuildContext context) =>
+      Container(height: 1, color: AppTheme.border, margin: const EdgeInsets.symmetric(horizontal: 18));
 }
 
 class _MiniStat extends StatelessWidget {
-  final String label;
-  final Color color;
-  final IconData icon;
-  final String value;
+  final String label; final Color color; final IconData icon; final String value;
   const _MiniStat({required this.label, required this.color, required this.icon, required this.value});
-
   @override
   Widget build(BuildContext context) {
     return Expanded(
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(22),
+          color: Colors.white, borderRadius: BorderRadius.circular(22),
           border: Border.all(color: color.withOpacity(0.12)),
-          boxShadow: [
-            BoxShadow(color: color.withOpacity(0.10), blurRadius: 16, offset: const Offset(0, 6)),
-          ],
+          boxShadow: [BoxShadow(color: color.withOpacity(0.10), blurRadius: 16, offset: const Offset(0, 6))],
         ),
-        child: Column(
-          children: [
-            Container(
-              width: 42, height: 42,
-              decoration: BoxDecoration(
-                color: color.withOpacity(0.09),
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: color.withOpacity(0.18)),
-              ),
-              child: Icon(icon, color: color, size: 19),
+        child: Column(children: [
+          Container(
+            width: 42, height: 42,
+            decoration: BoxDecoration(
+              color: color.withOpacity(0.09), borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: color.withOpacity(0.18)),
             ),
-            const SizedBox(height: 11),
-            Text(value, style: GoogleFonts.outfit(fontSize: 17, fontWeight: FontWeight.w900, color: AppTheme.textDark)),
-            const SizedBox(height: 4),
-            Text(label, textAlign: TextAlign.center,
-                style: GoogleFonts.outfit(fontSize: 9.5, color: AppTheme.textLight, height: 1.3)),
-          ],
-        ),
+            child: Icon(icon, color: color, size: 19),
+          ),
+          const SizedBox(height: 11),
+          Text(value, style: GoogleFonts.outfit(fontSize: 17, fontWeight: FontWeight.w900, color: AppTheme.textDark)),
+          const SizedBox(height: 4),
+          Text(label, textAlign: TextAlign.center,
+              style: GoogleFonts.outfit(fontSize: 9.5, color: AppTheme.textLight, height: 1.3)),
+        ]),
       ),
     );
   }

@@ -13,6 +13,7 @@ dependencies:
   iconsax: ^0.0.8
   flutter_map: ^7.0.2
   latlong2: ^0.9.0
+  http: ^1.2.1                   # REST API calls via ApiClient
 
 dev_dependencies:
   flutter_test:

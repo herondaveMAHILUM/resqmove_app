@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_theme.dart';
+import '../../services/auth_service.dart';
 import 'driver_shell.dart';
 
 class DriverLoginScreen extends StatefulWidget {
@@ -17,7 +18,10 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
   String? _selectedUnit;
   bool _obscurePassword = true;
   bool _isLoading = false;
+  String? _errorMessage;
 
+  // ── Unit list (will come from database in future) ──────────────────────────
+  // TODO (DB): Replace with a call to GET /units to load this dynamically.
   static const List<String> _units = [
     'RESQ-101 · Chong Hua Hospital',
     'RESQ-102 · Cebu Doctors\' University Hospital',
@@ -28,16 +32,49 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
     'RESQ-107 · Cebu City Medical Center',
   ];
 
+  @override
+  void dispose() {
+    _usernameCtrl.dispose();
+    _passwordCtrl.dispose();
+    super.dispose();
+  }
+
   Future<void> _login() async {
+    // Basic validation
+    final username = _usernameCtrl.text.trim();
+    final password = _passwordCtrl.text.trim();
+
+    if (username.isEmpty || password.isEmpty) {
+      setState(() => _errorMessage = 'Please enter your username and password.');
+      return;
+    }
+
     HapticFeedback.heavyImpact();
-    setState(() => _isLoading = true);
-    await Future<void>.delayed(const Duration(milliseconds: 900));
+    setState(() {
+      _isLoading = true;
+      _errorMessage = null;
+    });
+
+    // Extract unit ID from selected dropdown value (e.g. "RESQ-101 · Chong Hua")
+    final unitId = _selectedUnit?.split(' · ').first;
+
+    final result = await AuthService.instance.loginAsDriver(
+      username: username,
+      password: password,
+      unitId: unitId,
+    );
+
     if (!mounted) return;
     setState(() => _isLoading = false);
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (_) => const DriverShell()),
-    );
+
+    if (result.success) {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) => const DriverShell()),
+      );
+    } else {
+      setState(() => _errorMessage = result.errorMessage ?? 'Login failed. Please try again.');
+    }
   }
 
   @override
@@ -70,6 +107,31 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
                     ],
                   ),
                   const SizedBox(height: 36),
+
+                  // Error message
+                  if (_errorMessage != null) ...[
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: AppTheme.crimson.withOpacity(0.07),
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: AppTheme.crimson.withOpacity(0.25)),
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(Icons.error_outline_rounded, color: AppTheme.crimson, size: 18),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(_errorMessage!,
+                                style: GoogleFonts.outfit(
+                                    fontSize: 13, color: AppTheme.crimson, fontWeight: FontWeight.w600)),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                  ],
 
                   // Credential fields
                   _SectionLabel(icon: Icons.person_outline_rounded, label: 'Credentials'),
@@ -248,12 +310,9 @@ class _LoginHeroHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      decoration: const BoxDecoration(
-        color: AppTheme.textDark,
-      ),
+      decoration: const BoxDecoration(color: AppTheme.textDark),
       child: Stack(
         children: [
-          // Decorative blobs
           Positioned(
             right: -50, top: -50,
             child: Container(
@@ -278,10 +337,7 @@ class _LoginHeroHeader extends StatelessWidget {
               ),
             ),
           ),
-          // Dot grid subtle overlay
-          Positioned.fill(
-            child: CustomPaint(painter: _DarkDotGridPainter()),
-          ),
+          Positioned.fill(child: CustomPaint(painter: _DarkDotGridPainter())),
           SafeArea(
             bottom: false,
             child: Padding(
@@ -289,7 +345,6 @@ class _LoginHeroHeader extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Back button
                   GestureDetector(
                     onTap: onBack,
                     child: Container(
@@ -303,7 +358,6 @@ class _LoginHeroHeader extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 34),
-                  // Branding row
                   Row(
                     children: [
                       Container(
@@ -336,7 +390,6 @@ class _LoginHeroHeader extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 28),
-                  // Hero content
                   Row(
                     children: [
                       Container(
